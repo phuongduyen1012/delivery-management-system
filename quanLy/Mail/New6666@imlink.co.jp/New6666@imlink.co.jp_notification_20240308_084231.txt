@@ -1,0 +1,14 @@
+Tieu de: Chinh sua thanh cong
+
+Tu: duyenbnp@imlink.vn
+
+Noi dung da chinh sua:
+
+ Username da thay doi tu "Hoang" thanh "Hoang5555".
+ Mail da thay doi tu "Testlaine@imlink.co.jp" thanh "New6666@imlink.co.jp".
+ UserRole da thay doi tu User thanh Admin.
+ Da xoa BirthDate. 
+ Address da thay doi tu  "Bình Tân" thanh "Bình Tân, HCM".\ Da xoa ky han:
+StartDt: 2024/03/18, EndDt: 2024/03/19
+\ Da xoa ky han:
+StartDt: 2024/05/17, EndDt: 2024/05/26

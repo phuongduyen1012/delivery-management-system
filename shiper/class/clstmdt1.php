@@ -1,0 +1,304 @@
+<?php
+class admin
+{
+    private $con; // Lưu trữ kết nối CSDL
+
+    //Lỗi khi select m_user_period
+    public function connect()
+    {
+        if (!$this->con) {
+            $this->con = mysqli_connect("localhost", "root", "");
+            if (!$this->con) {
+                echo 'Không kết nối được csdl';
+                exit();
+            } else {
+                mysqli_select_db($this->con, "giaohang");
+                mysqli_query($this->con, "SET NAMES UTF8");
+            }
+        }
+        return $this->con;
+    }
+
+//Ma hoa
+    public function xuatUser($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                $tenLoHang = $row['tenLoHang'];
+                $maLoHang = $row['maLoHang'];
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+
+                echo '
+                <tr style="text-align: center;">
+                    <td style="max-width: 25px;">' . $tenLoHang . '</td>
+                    <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                        <a href="lapphieunhapkho.php?maLoHang='.$maLoHang.' "><button>Lập phiếu</button></a>
+                </tr>';
+                
+
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    public function xuatPhieuKho($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                $maLocLoHang = $row['maLocLoHang'];
+                $tinhTrang = $row['tinhTrang'];
+                $Phuong = $row['Phuong'];
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+
+                echo '
+                <tr style="text-align: center;">
+                    <td style="max-width: 25px;">' . $maLocLoHang .'-'.$Phuong. '</td>
+                    <td style="max-width: 25px;">' . $tinhTrang . '</td>
+                    <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                        <a href="lapphieuxuatkho.php?maLocLoHang='.$maLocLoHang.' "><button>Lập phiếu</button></a>
+                    
+                </tr>';
+                
+
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    public function xuatycbt($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                $tenLoHang = $row['tenLoHang'];
+                $maLoHang = $row['maLoHang'];
+                $bienBangBoiThuong = $row['bienBangBoiThuong'];
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+
+                echo '
+                <tr style="text-align: center;">
+                    <td style="max-width: 25px;">' . $tenLoHang . '</td>
+                    <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                        <a href="chitietphieuycbt.php?maLoHang='.$maLoHang.' "><button>Lập phiếu yêu cầu bồi thường</button></a>
+                    <td style="max-width: 25px;">' . $bienBangBoiThuong . '</td>
+                    
+                </tr>';
+                
+
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    public function xuatbbkk($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                $tenLoHang = $row['tenLoHang'];
+                $maLoHang = $row['maLoHang'];
+                $bbkk = $row['bienBangBoiThuong'];
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+
+                echo '
+                <tr style="text-align: center;">
+                    <td style="max-width: 25px;">' . $tenLoHang . '</td>
+                    <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                        <a href="chitietbienbankiemke.php?maLoHang='.$maLoHang.' "><button>Lập biên bản kiểm kê</button></a>
+                    <td style="max-width: 25px;">' . $bbkk . '</td>
+                    
+                </tr>';
+                
+
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    public function xuatdonhangshipper($sql)
+{
+    $link = $this->connect(); // Lấy kết nối CSDL
+    $ketqua = mysqli_query($link, $sql);
+
+    if ($ketqua) {
+        $rowCount = 0; // Initialize a counter for rows
+        while ($row = mysqli_fetch_array($ketqua)) {
+            $rowCount++; // Increment the counter for each row
+            $maLocLoHang = $row['maLocLoHang'];
+            $Phuong = $row['Phuong'];
+            $daGiao = $row['daGiao'];
+
+            echo '
+            <tr style="text-align: center;">
+                <td style="max-width: 25px;">' . $maLocLoHang . '</td>
+                <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                    <a href="xemdonhang.php?maLocLoHang=' . $maLocLoHang . '"><button>Xem chi tiết đơn hàng</button></a>
+                </td>
+                <td style="max-width: 25px;">' . $Phuong . '</td>
+                <td style="max-width: 25px;">' . $daGiao . '</td>
+            </tr>';
+        }
+
+        if ($rowCount == 0) {
+            echo '<tr style="text-align: center;"><td colspan="4">Không có lô hàng nào</td></tr>';
+        }
+    } else {
+        echo 'Lỗi truy vấn: ' . mysqli_error($link);
+    }
+
+    mysqli_close($link);
+}
+
+    
+    public function xuatdh($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                $maLocLoHang = $row['maLocLoHang'];
+                $Phuong = $row['Phuong'];
+                $maLocLoHang = $row['maLocLoHang'];
+
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+
+                echo '
+                <tr style="text-align: center;">
+                    <td style="max-width: 25px;">' . $maLocLoHang .'-'.$Phuong. '</td>
+                    <td style="text-align: center; font-size: 16px; margin: 5px 0px;">
+                        <a href="xemchitiet.php?maLocLoHang='.$maLocLoHang.'"><button>Xem chi tiết</button></a>
+
+
+                </tr>';
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    public function xuatDonHang($sql, $maLocLoHang)
+{
+    $link = $this->connect(); // Lấy kết nối CSDL
+    $ketqua = mysqli_query($link, $sql);
+
+    if ($ketqua) {
+        while ($row = mysqli_fetch_array($ketqua)) {
+            echo "<tr>";
+            echo "<td>" . $row['maDonHang'] . "</td>";
+            echo "<td>" . $row['ngayDatHang'] . "</td>";
+            echo "<td>" . $row['tenSanPham'] . "</td>";
+            echo "<td>" . $row['soLuong'] . "</td>";
+            echo "<td>" . $row['gia'] . " VND</td>";
+            echo "<td>" . $row['sDT'] . "</td>";
+            echo "<td>" . $row['tenKH'] . "</td>";
+            echo "<td>" . $row['diaChiKH'] . "</td>";
+            echo "<td>" . $row['diaChiShop'] . "</td>";
+            echo "<td>" . $row['trangThai'] . "</td>";
+
+            if ($row['trangThai'] !== 'Thành công' && $row['trangThai'] !== 'Thất bại' && $row['trangThai'] !== 'Sự cố') {
+                echo '<td>';
+                echo '<button onclick="redirectToSuccessPage(\'' . $row["maDonHang"] . '\', \'' . $maLocLoHang . '\')">Thành công</button>';
+                echo '</td>';
+                echo '<td>';
+                echo '<button onclick="xuLyDonHangthatbai(\'thatbai\', \'' . $row["maDonHang"] . '\', \'' . $maLocLoHang . '\')">Thất bại</button>';
+                echo '</td>';
+                echo '<td>';
+                echo '<button onclick="xuLyDonHang(\'ghinhansuco\', \'' . $row["maDonHang"] . '\', \'' . $maLocLoHang . '\')">Ghi nhận sự cố</button>';
+                echo '</td>';
+            } else {
+                echo '<td></td><td></td><td></td>'; // Empty columns for alignment
+            }
+
+            echo "</tr>";
+        }
+    } else {
+        echo 'Lỗi truy vấn: ' . mysqli_error($link);
+    }
+    mysqli_close($link);
+}
+
+    
+
+    public function xuatLoHang($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+    
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                echo "<tr>";
+                echo "<td>" . $row['maDonHang'] . "</td>";
+                echo "<td>" . $row['ngayDatHang'] . "</td>";
+                echo "<td>" . $row['tenSanPham'] . "</td>";
+                echo "<td>" . $row['uTien'] . "</td>";
+                echo "<td>" . $row['soLuong'] . "</td>";
+                echo "<td>" . $row['gia'] . "</td>";
+                echo "<td>" . $row['diaChiKH'] . "</td>";
+                echo "<td>" . $row['diaChiShop'] . "</td>";
+                echo "<td>" . $row['trangThai'] . "</td>";
+                echo "<td>" . $row['maLo'] . "</td>";
+                // Add an extra column with an input field
+                echo '<td><input type="text" name="extraInput[' . $row['lyDo'] . ']" value="" /></td>';
+                echo "</tr>";
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+    
+    public function xuatDonHangUTien($sql)
+    {
+        $link = $this->connect(); // Lấy kết nối CSDL
+        $ketqua = mysqli_query($link, $sql);
+
+
+        if ($ketqua) {
+            while ($row = mysqli_fetch_array($ketqua)) {
+                echo "<tr>";
+                echo "<td>" . $row['maDonHang'] . "</td>";
+                echo "<td>" . $row['ngayDatHang'] . "</td>";
+                echo "<td>" . $row['tenSanPham'] . "</td>";
+                echo "<td>" . $row['uTien'] . "</td>";
+                echo "<td>" . $row['soLuong'] . "</td>";
+                echo "<td>" . $row['gia'] . "</td>";
+                echo "<td>" . $row['diaChiKH'] . "</td>";
+                echo "<td>" . $row['diaChiShop'] . "</td>";
+                echo "<td>" . $row['trangThai'] . "</td>";
+                echo "<td>" . $row['maLo'] . "</td>";
+                echo "</tr>";
+
+                //<i class="fa-regular fa-copy iconCopy" data-userid="' . $row['UserId'] . '"></i> | <i class="fa-solid fa-pen iconEdit" style="color: #f2B705;" data-userid="' .$encodedUserId $row['UserId'] . '"></i>
+            }
+        } else {
+            echo 'Lỗi truy vấn: ' . mysqli_error($link);
+        }
+        mysqli_close($link);
+    }
+
+}
